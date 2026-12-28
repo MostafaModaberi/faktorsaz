@@ -10,15 +10,16 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@400;600;700;800&display=swap" rel="stylesheet">
 <style>
+  /* متغیرهای طراحی مینیمال و گلس‌مورفیسم */
   :root {
     --ink: #0f172a;
     --muted: #475569;
     --brand: #3156A6;
     --brand-accent: #635BFF;
-    --surface-bg: #e8effc;
-    --glass-bg: rgba(255, 255, 255, 0.46);
-    --glass-border: rgba(255, 255, 255, 0.78);
-    --glass-shadow: 0 20px 50px -16px rgba(15, 23, 42, 0.10), inset 0 1px 0 rgba(255, 255, 255, 0.92);
+    --surface-bg: #e9f0fd;
+    --glass-bg: rgba(255, 255, 255, 0.52);
+    --glass-border: rgba(255, 255, 255, 0.82);
+    --glass-shadow: 0 22px 48px -14px rgba(15, 23, 42, 0.12), inset 0 1px 0 rgba(255, 255, 255, 0.94);
     --radius-xl: 28px;
     --radius-lg: 18px;
     color-scheme: light;
@@ -44,30 +45,69 @@
     -webkit-font-smoothing: antialiased;
   }
 
-  /* پس‌زمینه آرام و مینیمال برای جلوه واقعی شیشه مات */
+  /* پس‌زمینه رنگی ملایم برای ایجاد عمق پشت شیشه */
   body::before {
     content: "";
     position: fixed;
     inset: 0;
-    z-index: -1;
+    z-index: -2;
     pointer-events: none;
     background:
-      radial-gradient(46rem 38rem at 88% 6%, rgba(124, 92, 255, 0.24), transparent 62%),
-      radial-gradient(44rem 36rem at 10% 28%, rgba(56, 139, 253, 0.24), transparent 62%),
-      radial-gradient(40rem 34rem at 72% 92%, rgba(45, 212, 191, 0.20), transparent 65%);
+      radial-gradient(46rem 38rem at 88% 8%, rgba(124, 92, 255, 0.25), transparent 62%),
+      radial-gradient(44rem 36rem at 12% 30%, rgba(56, 139, 253, 0.24), transparent 62%),
+      radial-gradient(40rem 34rem at 70% 92%, rgba(45, 212, 191, 0.20), transparent 65%);
+  }
+
+  /* کانتینر فاکتور معلق و بلور در پس‌زمینه */
+  .bg-invoice-wrap {
+    position: fixed;
+    inset: 0;
+    z-index: -1;
+    pointer-events: none;
+    overflow: hidden;
+    display: grid;
+    place-items: center;
+  }
+
+  /* حرکت نرم و پیوسته فاکتور معلق در پس‌زمینه */
+  .bg-invoice {
+    width: min(500px, 82vw);
+    height: auto;
+    opacity: 0.74;
+    filter: blur(5px);
+    animation: floatInvoice 11s ease-in-out infinite;
+    will-change: transform;
+  }
+
+  @keyframes floatInvoice {
+    0% {
+      transform: translate3d(-44px, -28px, 0) rotate(-9deg) scale(0.98);
+    }
+    25% {
+      transform: translate3d(38px, -16px, 0) rotate(-4deg) scale(1.02);
+    }
+    50% {
+      transform: translate3d(52px, 30px, 0) rotate(-11deg) scale(1.04);
+    }
+    75% {
+      transform: translate3d(-26px, 34px, 0) rotate(-6deg) scale(1);
+    }
+    100% {
+      transform: translate3d(-44px, -28px, 0) rotate(-9deg) scale(0.98);
+    }
   }
 
   main,
   footer {
-    width: min(940px, 100% - 28px);
+    width: min(980px, 100% - 28px);
     margin-inline: auto;
   }
 
-  /* لایه شیشه‌ای مینیمال */
+  /* لایه پایه شیشه‌ای */
   .glass {
     background: var(--glass-bg);
-    backdrop-filter: blur(24px) saturate(175%);
-    -webkit-backdrop-filter: blur(24px) saturate(175%);
+    backdrop-filter: blur(22px) saturate(180%);
+    -webkit-backdrop-filter: blur(22px) saturate(180%);
     border: 1px solid var(--glass-border);
     border-radius: var(--radius-xl);
     box-shadow: var(--glass-shadow);
@@ -75,8 +115,8 @@
 
   /* آیکن‌های برداری */
   .i {
-    width: 20px;
-    height: 20px;
+    width: 21px;
+    height: 21px;
     flex: none;
     fill: none;
     stroke: currentColor;
@@ -85,10 +125,10 @@
     stroke-linejoin: round;
   }
 
-  /* بخش اصلی (Hero) */
+  /* بخش هیرو */
   .hero {
-    margin-top: clamp(20px, 5vw, 56px);
-    padding: clamp(28px, 5.5vw, 56px) clamp(18px, 4.5vw, 48px);
+    margin-top: clamp(18px, 4.5vw, 52px);
+    padding: clamp(28px, 5vw, 56px) clamp(18px, 4.5vw, 48px);
     text-align: center;
   }
 
@@ -96,21 +136,21 @@
     display: inline-flex;
     padding: 8px;
     border-radius: 26px;
-    background: rgba(255, 255, 255, 0.72);
-    border: 1px solid rgba(255, 255, 255, 0.95);
-    box-shadow: 0 12px 28px -10px rgba(49, 86, 166, 0.26);
+    background: rgba(255, 255, 255, 0.76);
+    border: 1px solid rgba(255, 255, 255, 0.96);
+    box-shadow: 0 14px 30px -10px rgba(49, 86, 166, 0.26);
     margin-bottom: 16px;
   }
 
-  .hero img {
+  .logo-box img {
     display: block;
     width: clamp(64px, 13vw, 80px);
     height: clamp(64px, 13vw, 80px);
-    border-radius: 19px;
+    border-radius: 20px;
   }
 
   h1 {
-    font-size: clamp(1.9rem, 5.5vw, 3rem);
+    font-size: clamp(2rem, 5.5vw, 3.1rem);
     font-weight: 800;
     line-height: 1.35;
     letter-spacing: -0.02em;
@@ -119,17 +159,17 @@
 
   .hero p {
     color: var(--muted);
-    font-size: clamp(0.95rem, 2.2vw, 1.08rem);
-    max-width: 32em;
-    margin: 8px auto 30px;
+    font-size: clamp(0.96rem, 2.2vw, 1.1rem);
+    max-width: 34em;
+    margin: 10px auto 30px;
   }
 
-  /* دکمه‌های دریافت با تمایز واضح از پس‌زمینه */
+  /* شبکه دکمه‌های دریافت برنامه با تمایز واضح از زمینه */
   .actions {
     display: grid;
     grid-template-columns: 1fr;
     gap: 12px;
-    max-width: 780px;
+    max-width: 820px;
     margin: 0 auto;
   }
 
@@ -141,18 +181,17 @@
     border-radius: var(--radius-lg);
     text-decoration: none;
     text-align: right;
-    /* پس‌زمینه سفید یکدست و مرز مشخص برای تمایز کامل از شیشه مات */
-    background: #ffffff;
     color: var(--ink);
-    border: 1.5px solid rgba(49, 86, 166, 0.20);
-    box-shadow: 0 10px 24px -10px rgba(15, 23, 42, 0.16), 0 2px 6px -2px rgba(15, 23, 42, 0.06);
-    transition: transform 0.2s ease, box-shadow 0.2s ease, border-color 0.2s ease, background-color 0.2s ease;
+    background: #ffffff;
+    border: 1px solid rgba(49, 86, 166, 0.16);
+    box-shadow: 0 10px 24px -10px rgba(15, 23, 42, 0.14), 0 2px 6px rgba(15, 23, 42, 0.04);
+    transition: transform 0.2s ease, box-shadow 0.2s ease, border-color 0.2s ease;
   }
 
   .btn:hover {
     transform: translateY(-3px);
-    border-color: var(--brand);
-    box-shadow: 0 16px 32px -10px rgba(49, 86, 166, 0.24), 0 4px 10px -2px rgba(15, 23, 42, 0.08);
+    border-color: rgba(49, 86, 166, 0.36);
+    box-shadow: 0 18px 34px -12px rgba(49, 86, 166, 0.24), 0 4px 10px rgba(15, 23, 42, 0.06);
   }
 
   .btn:active {
@@ -166,13 +205,9 @@
     display: grid;
     place-items: center;
     flex: none;
-    background: #eef3ff;
+    background: #eff4ff;
     color: var(--brand);
-    transition: background-color 0.2s ease, color 0.2s ease;
-  }
-
-  .btn:hover .btn-icon {
-    background: #e1ebff;
+    border: 1px solid rgba(49, 86, 166, 0.12);
   }
 
   .btn-icon .i {
@@ -183,54 +218,55 @@
   .btn-text {
     display: flex;
     flex-direction: column;
-    line-height: 1.5;
+    line-height: 1.45;
   }
 
   .btn-title {
     font-weight: 700;
-    font-size: 1rem;
+    font-size: 1.02rem;
   }
 
   .btn small {
     font-weight: 400;
-    font-size: 0.8rem;
+    font-size: 0.82rem;
     color: var(--muted);
   }
 
   .btn-cue {
     margin-inline-start: auto;
-    color: #94a3b8;
+    color: var(--muted);
     display: grid;
     place-items: center;
     transition: transform 0.2s ease, color 0.2s ease;
   }
 
-  .btn:hover .btn-cue {
-    color: var(--brand);
-    transform: translateX(-3px);
+  .btn-cue .i {
+    width: 18px;
+    height: 18px;
   }
 
-  /* دکمه اصلی (نسخه آنلاین) با کنتراست حداکثری */
+  .btn:hover .btn-cue {
+    transform: translateX(-3px);
+    color: var(--brand);
+  }
+
+  /* دکمه اصلی نسخه آنلاین */
   .btn.primary {
-    background: linear-gradient(135deg, var(--brand) 0%, var(--brand-accent) 100%);
+    background: linear-gradient(135deg, #2d51a3 0%, #2563eb 52%, #6c4cff 100%);
     color: #ffffff;
-    border-color: transparent;
+    border-color: rgba(255, 255, 255, 0.22);
     box-shadow: 0 14px 30px -8px rgba(49, 86, 166, 0.48);
   }
 
   .btn.primary:hover {
-    background: linear-gradient(135deg, #284a94 0%, #564df0 100%);
-    border-color: transparent;
-    box-shadow: 0 18px 36px -8px rgba(49, 86, 166, 0.58);
+    border-color: rgba(255, 255, 255, 0.42);
+    box-shadow: 0 20px 38px -8px rgba(49, 86, 166, 0.58);
   }
 
   .btn.primary .btn-icon {
     background: rgba(255, 255, 255, 0.18);
     color: #ffffff;
-  }
-
-  .btn.primary:hover .btn-icon {
-    background: rgba(255, 255, 255, 0.25);
+    border-color: rgba(255, 255, 255, 0.24);
   }
 
   .btn.primary small {
@@ -238,14 +274,14 @@
   }
 
   .btn.primary .btn-cue {
-    color: rgba(255, 255, 255, 0.85);
+    color: rgba(255, 255, 255, 0.9);
   }
 
   .btn.primary:hover .btn-cue {
     color: #ffffff;
   }
 
-  /* برچسب‌های ویژگی‌ها - سبک و بدون شلوغی */
+  /* برچسب‌های امکانات */
   .chips {
     list-style: none;
     display: flex;
@@ -254,20 +290,20 @@
     gap: 8px;
     margin-top: 28px;
     padding-top: 22px;
-    border-top: 1px solid rgba(15, 23, 42, 0.07);
+    border-top: 1px solid rgba(15, 23, 42, 0.08);
   }
 
   .chip {
     display: inline-flex;
     align-items: center;
-    gap: 6px;
-    padding: 6px 13px;
+    gap: 7px;
+    padding: 7px 13px;
     border-radius: 999px;
-    font-size: 0.83rem;
+    font-size: 0.84rem;
     font-weight: 600;
-    color: var(--muted);
-    background: rgba(255, 255, 255, 0.52);
-    border: 1px solid rgba(255, 255, 255, 0.85);
+    color: var(--ink);
+    background: rgba(255, 255, 255, 0.65);
+    border: 1px solid rgba(255, 255, 255, 0.9);
   }
 
   .chip .i {
@@ -279,16 +315,16 @@
   /* بخش آموزش نصب و استفاده */
   h2 {
     text-align: center;
-    font-size: clamp(1.25rem, 3.4vw, 1.65rem);
+    font-size: clamp(1.3rem, 3.6vw, 1.7rem);
     font-weight: 800;
+    margin: clamp(38px, 6vw, 56px) 0 20px;
     color: var(--ink);
-    margin: clamp(36px, 6vw, 56px) 0 18px;
   }
 
   .guides {
     display: grid;
     gap: 14px;
-    max-width: 680px;
+    max-width: 720px;
     margin: 0 auto;
   }
 
@@ -298,7 +334,6 @@
     pointer-events: none;
   }
 
-  /* نوار تب‌ها با تفکیک واضح تب فعال */
   .tabbar {
     display: grid;
     grid-template-columns: repeat(3, 1fr);
@@ -312,16 +347,14 @@
     align-items: center;
     justify-content: center;
     gap: 7px;
-    padding: 10px 8px;
+    padding: 11px 8px;
     border-radius: 14px;
     cursor: pointer;
     font-weight: 700;
     font-size: 0.9rem;
     color: var(--muted);
-    border: 1px solid transparent;
-    transition: background-color 0.2s ease, color 0.2s ease, box-shadow 0.2s ease;
+    transition: background 0.2s ease, color 0.2s ease, box-shadow 0.2s ease;
     user-select: none;
-    text-align: center;
   }
 
   .tabbar label:hover {
@@ -334,24 +367,6 @@
     height: 18px;
   }
 
-  #t1:checked ~ .tabbar label[for="t1"],
-  #t2:checked ~ .tabbar label[for="t2"],
-  #t3:checked ~ .tabbar label[for="t3"] {
-    background: #ffffff;
-    color: var(--brand);
-    border-color: rgba(49, 86, 166, 0.16);
-    box-shadow: 0 6px 16px -6px rgba(15, 23, 42, 0.16);
-  }
-
-  a:focus-visible,
-  #t1:focus-visible ~ .tabbar label[for="t1"],
-  #t2:focus-visible ~ .tabbar label[for="t2"],
-  #t3:focus-visible ~ .tabbar label[for="t3"] {
-    outline: 3px solid var(--brand);
-    outline-offset: 2px;
-  }
-
-  /* کارت راهنما */
   .guide {
     display: none;
     padding: clamp(20px, 4vw, 30px);
@@ -361,13 +376,13 @@
   #t2:checked ~ .p2,
   #t3:checked ~ .p3 {
     display: block;
-    animation: fadeIn 0.24s ease;
+    animation: fadeUp 0.25s ease;
   }
 
-  @keyframes fadeIn {
+  @keyframes fadeUp {
     from {
       opacity: 0;
-      transform: translateY(5px);
+      transform: translateY(6px);
     }
     to {
       opacity: 1;
@@ -375,19 +390,39 @@
     }
   }
 
-  .guide h3 {
-    font-size: 1.05rem;
-    font-weight: 800;
+  #t1:checked ~ .tabbar label[for="t1"],
+  #t2:checked ~ .tabbar label[for="t2"],
+  #t3:checked ~ .tabbar label[for="t3"] {
+    background: #ffffff;
     color: var(--brand);
-    margin-bottom: 14px;
+    box-shadow: 0 6px 16px -6px rgba(15, 23, 42, 0.14);
+  }
+
+  a:focus-visible,
+  #t1:focus-visible ~ .tabbar label[for="t1"],
+  #t2:focus-visible ~ .tabbar label[for="t2"],
+  #t3:focus-visible ~ .tabbar label[for="t3"] {
+    outline: 3px solid var(--brand-accent);
+    outline-offset: 3px;
+  }
+
+  .guide h3 {
     display: flex;
     align-items: center;
     gap: 8px;
+    font-size: 1.08rem;
+    font-weight: 800;
+    color: var(--brand);
+    padding-bottom: 12px;
+    margin-bottom: 14px;
+    border-bottom: 1px solid rgba(15, 23, 42, 0.08);
   }
 
   .guide ol {
     list-style: none;
     counter-reset: step;
+    display: grid;
+    gap: 10px;
   }
 
   .guide li {
@@ -395,55 +430,54 @@
     display: flex;
     align-items: flex-start;
     gap: 12px;
-    padding: 11px 0;
+    padding: 8px 4px;
     color: var(--muted);
-    font-size: 0.94rem;
+    font-size: 0.95rem;
+  }
+
+  .guide li + li {
     border-top: 1px solid rgba(15, 23, 42, 0.06);
-  }
-
-  .guide li:first-child {
-    border-top: none;
-    padding-top: 4px;
-  }
-
-  .guide li:last-child {
-    padding-bottom: 0;
+    padding-top: 12px;
   }
 
   .guide li::before {
     content: counter(step, persian);
     flex: none;
-    width: 24px;
-    height: 24px;
-    border-radius: 8px;
+    width: 26px;
+    height: 26px;
+    border-radius: 9px;
     display: grid;
     place-items: center;
-    font-size: 0.82rem;
+    font-size: 0.85rem;
     font-weight: 700;
     color: var(--brand);
-    background: rgba(255, 255, 255, 0.85);
+    background: #ffffff;
     border: 1px solid rgba(49, 86, 166, 0.16);
-    margin-top: 3px;
+    margin-top: 2px;
+  }
+
+  .guide li span {
+    flex: 1;
   }
 
   bdi {
     font-weight: 700;
-    font-size: 0.88em;
+    font-size: 0.9em;
     color: var(--ink);
-    background: rgba(255, 255, 255, 0.78);
-    border: 1px solid rgba(15, 23, 42, 0.10);
+    background: rgba(255, 255, 255, 0.82);
+    border: 1px solid rgba(49, 86, 166, 0.16);
     padding: 0 6px;
-    border-radius: 6px;
+    border-radius: 7px;
     margin-inline: 2px;
   }
 
   /* فوتر */
   footer {
-    margin-top: clamp(32px, 5vw, 48px);
+    margin-top: clamp(34px, 5vw, 52px);
     margin-bottom: 24px;
-    padding: 14px 20px;
+    padding: 16px 20px;
     text-align: center;
-    font-size: 0.9rem;
+    font-size: 0.92rem;
     color: var(--muted);
     border-radius: 20px;
   }
@@ -452,22 +486,26 @@
     color: var(--ink);
   }
 
-  /* ریسپانسیو موبایل‌های کوچک */
+  /* بهینه‌سازی برای موبایل‌های کوچک */
   @media (max-width: 460px) {
     .tabbar label {
       flex-direction: column;
       gap: 4px;
       padding: 9px 4px;
-      font-size: 0.8rem;
+      font-size: 0.82rem;
     }
 
     .btn {
-      padding: 13px 14px;
+      padding: 14px;
+    }
+
+    .bg-invoice {
+      width: 92vw;
     }
   }
 
-  /* ریسپانسیو تبلت و دسکتاپ */
-  @media (min-width: 720px) {
+  /* چیدمان سه‌ستونه دکمه‌ها در تبلت و دسکتاپ */
+  @media (min-width: 740px) {
     .actions {
       grid-template-columns: repeat(3, 1fr);
       gap: 14px;
@@ -477,14 +515,19 @@
       flex-direction: column;
       justify-content: center;
       text-align: center;
-      padding: 20px 16px;
+      padding: 22px 16px 20px;
       gap: 10px;
     }
 
     .btn-icon {
-      width: 48px;
-      height: 48px;
+      width: 50px;
+      height: 50px;
       border-radius: 15px;
+    }
+
+    .btn-icon .i {
+      width: 24px;
+      height: 24px;
     }
 
     .btn-cue {
@@ -504,6 +547,79 @@
 </style>
 </head>
 <body>
+<!-- پس‌زمینه بلور فاکتور معلق و متحرک -->
+<div class="bg-invoice-wrap" aria-hidden="true">
+  <svg class="bg-invoice" viewBox="0 0 420 560" fill="none" xmlns="http://www.w3.org/2000/svg">
+    <defs>
+      <linearGradient id="invGrad" x1="0" y1="0" x2="1" y2="1">
+        <stop offset="0%" stop-color="#3156A6"/>
+        <stop offset="100%" stop-color="#7C5CFF"/>
+      </linearGradient>
+      <filter id="invShadow" x="-12%" y="-10%" width="124%" height="124%">
+        <feDropShadow dx="0" dy="22" stdDeviation="18" flood-color="#1e3a8a" flood-opacity="0.20"/>
+      </filter>
+    </defs>
+
+    <!-- بدنه برگه فاکتور -->
+    <rect x="28" y="24" width="364" height="500" rx="28" fill="#FFFFFF" fill-opacity="0.95" stroke="#CBD5E1" stroke-width="2" filter="url(#invShadow)"/>
+
+    <!-- سربرگ فاکتور -->
+    <rect x="54" y="54" width="312" height="72" rx="16" fill="url(#invGrad)" fill-opacity="0.16"/>
+    <rect x="302" y="68" width="44" height="44" rx="12" fill="url(#invGrad)"/>
+    <rect x="176" y="74" width="110" height="12" rx="6" fill="#3156A6" fill-opacity="0.7"/>
+    <rect x="212" y="96" width="74" height="8" rx="4" fill="#64748B" fill-opacity="0.55"/>
+    <rect x="72" y="76" width="68" height="10" rx="5" fill="#7C5CFF" fill-opacity="0.5"/>
+    <rect x="72" y="94" width="48" height="8" rx="4" fill="#94A3B8" fill-opacity="0.55"/>
+
+    <!-- مشخصات خریدار / فروشنده -->
+    <rect x="220" y="146" width="146" height="46" rx="12" fill="#F1F5F9"/>
+    <rect x="272" y="158" width="78" height="8" rx="4" fill="#94A3B8"/>
+    <rect x="242" y="174" width="108" height="7" rx="3.5" fill="#CBD5E1"/>
+
+    <rect x="54" y="146" width="150" height="46" rx="12" fill="#F1F5F9"/>
+    <rect x="116" y="158" width="72" height="8" rx="4" fill="#94A3B8"/>
+    <rect x="74" y="174" width="114" height="7" rx="3.5" fill="#CBD5E1"/>
+
+    <!-- سرستون جدول اقلام -->
+    <rect x="54" y="212" width="312" height="32" rx="10" fill="url(#invGrad)" fill-opacity="0.82"/>
+    <rect x="282" y="224" width="66" height="8" rx="4" fill="#FFFFFF" fill-opacity="0.92"/>
+    <rect x="192" y="224" width="46" height="8" rx="4" fill="#FFFFFF" fill-opacity="0.82"/>
+    <rect x="74" y="224" width="64" height="8" rx="4" fill="#FFFFFF" fill-opacity="0.92"/>
+
+    <!-- ردیف‌های جدول اقلام -->
+    <g fill-opacity="0.88">
+      <rect x="236" y="264" width="118" height="9" rx="4.5" fill="#94A3B8"/>
+      <rect x="176" y="264" width="36" height="9" rx="4.5" fill="#CBD5E1"/>
+      <rect x="66" y="264" width="74" height="9" rx="4.5" fill="#64748B"/>
+      <line x1="54" y1="288" x2="366" y2="288" stroke="#E2E8F0" stroke-width="1.5"/>
+
+      <rect x="254" y="304" width="100" height="9" rx="4.5" fill="#94A3B8"/>
+      <rect x="176" y="304" width="36" height="9" rx="4.5" fill="#CBD5E1"/>
+      <rect x="66" y="304" width="84" height="9" rx="4.5" fill="#64748B"/>
+      <line x1="54" y1="328" x2="366" y2="328" stroke="#E2E8F0" stroke-width="1.5"/>
+
+      <rect x="224" y="344" width="130" height="9" rx="4.5" fill="#94A3B8"/>
+      <rect x="176" y="344" width="36" height="9" rx="4.5" fill="#CBD5E1"/>
+      <rect x="66" y="344" width="68" height="9" rx="4.5" fill="#64748B"/>
+      <line x1="54" y1="368" x2="366" y2="368" stroke="#E2E8F0" stroke-width="1.5"/>
+
+      <rect x="262" y="384" width="92" height="9" rx="4.5" fill="#94A3B8"/>
+      <rect x="176" y="384" width="36" height="9" rx="4.5" fill="#CBD5E1"/>
+      <rect x="66" y="384" width="78" height="9" rx="4.5" fill="#64748B"/>
+    </g>
+
+    <!-- بخش جمع کل و مهر -->
+    <rect x="54" y="422" width="176" height="44" rx="14" fill="url(#invGrad)" fill-opacity="0.18" stroke="#3156A6" stroke-opacity="0.32" stroke-width="1.5"/>
+    <rect x="150" y="439" width="62" height="10" rx="5" fill="#3156A6" fill-opacity="0.75"/>
+    <rect x="72" y="439" width="58" height="10" rx="5" fill="#7C5CFF" fill-opacity="0.85"/>
+
+    <!-- مهر دایره‌ای پایین فاکتور -->
+    <circle cx="316" cy="456" r="30" stroke="#7C5CFF" stroke-opacity="0.5" stroke-width="2.5" stroke-dasharray="5 4"/>
+    <circle cx="316" cy="456" r="20" stroke="#3156A6" stroke-opacity="0.5" stroke-width="1.5"/>
+    <rect x="298" y="452" width="36" height="8" rx="4" fill="#3156A6" fill-opacity="0.45"/>
+  </svg>
+</div>
+
 <main>
   <header class="hero glass">
     <div class="logo-box">
